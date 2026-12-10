@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Learning German Daily with SA — Interactive Quiz Book (A2–B2)</title>
+<style>
+  :root {
+    --cream: #FBF7EE;
+    --cream-card: #FFFDF8;
+    --green: #1B4332;
+    --green-light: #2D6A4F;
+    --maroon: #7A1C24;
+    --maroon-soft: #9B2226;
+    --gold: #D4A373;
+    --border: #D8CEBE;
+    --text: #1F2421;
+    --muted: #5C635E;
+    --correct-bg: #E6F4EA;
+    --correct-border: #1E7E34;
+    --wrong-bg: #FCE8E6;
+    --wrong-border: #C5221F;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: 'Georgia', 'Times New Roman', serif;
+    background-color: #E8E0D2;
+    color: var(--text);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+    padding: 18px 12px 36px;
+  }
+
+  .top-bar {
+    width: 100%;
+    max-width: 820px;
+    background: var(--green);
+    color: var(--cream);
+    padding: 12px 20px;
+    border-radius: 14px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 16px;
+    box-shadow: 0 6px 18px rgba(27, 67, 50, 0.22);
+  }
+
+  .brand-mini {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: bold;
+    font-size: 1rem;
+    letter-spacing: 0.3px;
+  }
+
+  .flag-icon {
+    display: inline-flex;
+    flex-direction: column;
+    width: 24px;
+    height: 16px;
+    border-radius: 3px;
+    overflow: hidden;
+    border: 1px solid rgba(255,255,255,0.4);
+    flex-shrink: 0;
+  }
+  .flag-icon span:nth-child(1) { background: #000000; height: 33.3%; }
+  .flag-icon span:nth-child(2) { background: #DD0000; height: 33.3%; }
+  .flag-icon span:nth-child(3) { background: #FFCE00; height: 33.4%; }
+
+  .scoreboard {
+    display: flex;
+    gap: 14px;
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 0.88rem;
+    font-weight: 600;
+  }
+
+  .score-pill {
+    background: rgba(255,255,255,0.14);
+    padding: 5px 12px;
+    border-radius: 999px;
+  }
+
+  .book-container {
+    width: 100%;
+    max-width: 820px;
+    background: var(--cream);
+    border: 2px solid var(--border);
+    border-radius: 18px;
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.14);
+    padding: 28px 26px;
+    position: relative;
+    min-height: 580px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .book-container::before {
+    content: "";
+    position: absolute;
+    inset: 10px;
+    border: 1.5px solid var(--gold);
+    border-radius: 12px;
+    pointer-events: none;
+    opacity: 0.65;
+  }
+
+  .page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1.5px solid var(--border);
+    padding-bottom: 10px;
+    margin-bottom: 18px;
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+
+  .brand-header-text {
+    color: var(--green);
+    font-weight: 700;
+    letter-spacing: 0.4px;
+  }
+
+  /* Cover Page */
+  .cover-content {
+    text-align: center;
+    padding: 24px 14px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex-grow: 1;
+  }
+
+  .cover-badge {
+    background: var(--maroon);
+    color: #fff;
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    padding: 6px 18px;
+    border-radius: 999px;
+    margin-bottom: 18px;
+  }
+
+  .cover-title {
+    font-size: 2.35rem;
+    color: var(--green);
+    line-height: 1.2;
+    margin-bottom: 10px;
+    font-weight: bold;
+  }
+
+  .cover-subtitle {
+    font-size: 1.2rem;
+    color: var(--maroon);
+    font-style: italic;
+    margin-bottom: 22px;
+  }
+
+  .cover-desc {
+    max-width: 560px;
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 0.98rem;
+    line-height: 1.6;
+    color: var(--text);
+    margin-bottom: 26px;
+  }
+
+  .level-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    width: 100%;
+    max-width: 580px;
+    margin-bottom: 28px;
+    font-family: system-ui, -apple-system, sans-serif;
+  }
+
+  .level-card {
+    background: var(--cream-card);
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 10px;
+  }
+
+  .level-card strong {
+    display: block;
+    color: var(--green);
+    font-size: 1.05rem;
+    margin-bottom: 4px;
+  }
+
+  .level-card span {
+    font-size: 0.82rem;
+    color: var(--muted);
+  }
+
+  .start-btn {
+    background: var(--green);
+    color: #fff;
+    border: none;
+    padding: 14px 34px;
+    border-radius: 999px;
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 6px 16px rgba(27, 67, 50, 0.25);
+    transition: transform 0.15s ease, background 0.15s ease;
+  }
+
+  .start-btn:hover {
+    background: var(--green-light);
+    transform: translateY(-2px);
+  }
+
+  /* Quiz Cards */
+  .quiz-list {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+  }
+
+  .quiz-card {
+    background: var(--cream-card);
+    border: 1.5px solid var(--border);
+    border-radius: 16px;
+    padding: 18px 20px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.04);
+  }
+
+  .quiz-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    font-family: system-ui, -apple-system, sans-serif;
+  }
+
+  .q-number {
+    font-weight: 800;
+    color: var(--maroon);
+    font-size: 0.9rem;
+  }
+
+  .level-badge {
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 3px 11px;
+    border-radius: 999px;
+    color: #fff;
+  }
+  .level-A2 { background: #2D6A4F; }
+  .level-B1 { background: #B07D2B; }
+  .level-B2 { background: var(--maroon); }
+
+  .quiz-body {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    align-items: center;
+    margin-bottom: 14px;
+  }
+
+  .illustration-box {
+    width: 108px;
+    height: 108px;
+    background: #F4ECE1;
+    border: 1.5px solid var(--gold);
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .question-text-wrap {
+    flex: 1;
+    min-width: 220px;
+  }
+
+  .german-prompt {
+    font-size: 1.28rem;
+    font-weight: bold;
+    color: var(--green);
+    margin-bottom: 5px;
+    line-height: 1.35;
+  }
+
+  .english-cue {
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 0.88rem;
+    color: var(--muted);
+  }
+
+  .options-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+
+  @media (max-width: 560px) {
+    .options-grid {
+      grid-template-columns: 1fr;
+    }
+    .level-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .option-pill {
+    background: #FFFFFF;
+    border: 2px solid var(--green);
+    color: var(--green);
+    border-radius: 999px;
+    padding: 10px 16px;
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: all 0.16s ease;
+  }
+
+  .option-pill:hover:not(:disabled) {
+    background: #EDF5F0;
+    transform: translateY(-1px);
+  }
+
+  .option-letter {
+    background: var(--green);
+    color: #fff;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  .option-pill.correct {
+    background: var(--correct-bg);
+    border-color: var(--correct-border);
+    color: #134E24;
+  }
+  .option-pill.correct .option-letter {
+    background: var(--correct-border);
+  }
+
+  .option-pill.wrong {
+    background: var(--wrong-bg);
+    border-color: var(--wrong-border);
+    color: #8A1513;
+  }
+  .option-pill.wrong .option-letter {
+    background: var(--wrong-border);
+  }
+
+  .feedback-banner {
+    margin-top: 12px;
+    padding: 11px 14px;
+    border-radius: 12px;
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 0.9rem;
+    line-height: 1.45;
+    display: none;
+  }
+
+  .feedback-banner.show {
+    display: block;
+  }
+
+  .feedback-banner.success {
+    background: var(--correct-bg);
+    border-left: 4px solid var(--correct-border);
+    color: #134E24;
+  }
+
+  .feedback-banner.error {
+    background: var(--wrong-bg);
+    border-left: 4px solid var(--wrong-border);
+    color: #8A1513;
+  }
+
+  /* Navigation Footer */
+  .nav-footer {
+    margin-top: 24px;
+    padding-top: 14px;
+    border-top: 1.5px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    font-family: system-ui, -apple-system, sans-serif;
+  }
+
+  .nav-btn {
+    background: var(--green);
+    color: #fff;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 999px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s ease;
+  }
+
+  .nav-btn:disabled {
+    background: #B9C2BC;
+    cursor: not-allowed;
+  }
+
+  .nav-btn.secondary {
+    background: var(--maroon);
+  }
+
+  .page-select {
+    padding: 8px 12px;
+    border-radius: 999px;
+    border: 1.5px solid var(--border);
+    background: #fff;
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 0.88rem;
+    color: var(--text);
+  }
+
+  /* Summary Page */
+  .summary-box {
+    text-align: center;
+    padding: 30px 16px;
+  }
+  .summary-score {
+    font-size: 2.8rem;
+    font-weight: 800;
+    color: var(--maroon);
+    margin: 14px 0;
+  }
+</style>
+</head>
+<body>
+
+<div class="top-bar">
+  <div class="brand-mini">
+    <div class="flag-icon"><span></span><span></span><span></span></div>
+    <span>Learning german daily with SA</span>
+  </div>
+  <div class="scoreboard">
+    <div class="score-pill">✅ Correct: <span id="correctCount">0</span></div>
+    <div class="score-pill">❌ Wrong: <span id="wrongCount">0</span></div>
+    <div class="score-pill">📊 Answered: <span id="answeredCount">0</span>/50</div>
+  </div>
+</div>
+
+<div class="book-container">
+  <div class="page-header">
+    <span class="brand-header-text">Learning german daily with SA</span>
+    <span id="pageIndicator">Page 1 of 20 — Cover</span>
+  </div>
+
+  <div id="pageContent"></div>
+
+  <div class="nav-footer">
+    <button class="nav-btn" id="prevBtn" onclick="changePage(-1)">← Previous</button>
+    <select class="page-select" id="pageJump" onchange="jumpToPage(this.value)"></select>
+    <button class="nav-btn" id="nextBtn" onclick="changePage(1)">Next →</button>
+  </div>
+</div>
+
+<script>
+const quizzes = [{"id": 1, "level": "A2", "q": "Was ist das?", "en": "Look at the picture and choose the correct German word with its article.", "svg": "bread", "opts": ["Der Apfel", "Das Brot", "Die Milch", "Der Käse"], "ans": 1, "exp": "Das Brot means 'the bread' (neuter noun)."}, {"id": 2, "level": "A2", "q": "Was ist das?", "en": "Identify this everyday item used when it rains.", "svg": "umbrella", "opts": ["Der Regenschirm", "Die Tasche", "Der Schlüssel", "Das Fenster"], "ans": 0, "exp": "Der Regenschirm means 'the umbrella' (masculine noun)."}, {"id": 3, "level": "A2", "q": "Was ist das?", "en": "Identify this object used to unlock doors.", "svg": "key", "opts": ["Das Buch", "Der Tisch", "Der Schlüssel", "Die Uhr"], "ans": 2, "exp": "Der Schlüssel means 'the key' (masculine noun)."}, {"id": 4, "level": "A2", "q": "Was ist das?", "en": "Choose the right word for this mode of transport.", "svg": "train", "opts": ["Das Auto", "Der Zug", "Das Fahrrad", "Der Bus"], "ans": 1, "exp": "Der Zug means 'the train' (masculine noun)."}, {"id": 5, "level": "A2", "q": "Was ist das?", "en": "What do you see on the table?", "svg": "cup", "opts": ["Der Teller", "Die Gabel", "Die Tasse", "Das Messer"], "ans": 2, "exp": "Die Tasse means 'the cup' (feminine noun)."}, {"id": 6, "level": "A2", "q": "Was ist das?", "en": "Identify this piece of furniture.", "svg": "chair", "opts": ["Das Bett", "Der Schrank", "Der Stuhl", "Die Lampe"], "ans": 2, "exp": "Der Stuhl means 'the chair' (masculine noun)."}, {"id": 7, "level": "A2", "q": "Was ist das?", "en": "Select the correct German noun for this fruit.", "svg": "apple", "opts": ["Die Banane", "Der Apfel", "Die Orange", "Die Birne"], "ans": 1, "exp": "Der Apfel means 'the apple' (masculine noun)."}, {"id": 8, "level": "A2", "q": "Was ist das?", "en": "Which word matches this timekeeping device?", "svg": "clock", "opts": ["Die Uhr", "Der Kalender", "Das Handy", "Der Spiegel"], "ans": 0, "exp": "Die Uhr means 'the clock / watch' (feminine noun)."}, {"id": 9, "level": "A2", "q": "Was ist das?", "en": "Choose the correct word for this building.", "svg": "house", "opts": ["Die Schule", "Das Haus", "Der Bahnhof", "Das Krankenhaus"], "ans": 1, "exp": "Das Haus means 'the house' (neuter noun)."}, {"id": 10, "level": "A2", "q": "Was ist das?", "en": "Identify this reading item.", "svg": "book", "opts": ["Die Zeitung", "Der Brief", "Das Buch", "Das Heft"], "ans": 2, "exp": "Das Buch means 'the book' (neuter noun)."}, {"id": 11, "level": "A2", "q": "Ich fahre jeden Morgen ___ dem Bus zur Arbeit.", "en": "Complete the sentence with the correct dative preposition.", "svg": "none", "opts": ["mit", "nach", "zu", "aus"], "ans": 0, "exp": "'Mit' always takes the Dative case ('mit dem Bus')."}, {"id": 12, "level": "A2", "q": "Gestern ___ wir im Kino einen tollen Film gesehen.", "en": "Choose the correct auxiliary verb for the Perfekt tense.", "svg": "none", "opts": ["sind", "haben", "waren", "wurden"], "ans": 1, "exp": "'Sehen' forms the Perfekt tense with 'haben' (wir haben gesehen)."}, {"id": 13, "level": "A2", "q": "Kannst du mir bitte ___ Salz geben?", "en": "Select the correct definite article for 'Salz'.", "svg": "none", "opts": ["den", "die", "das", "dem"], "ans": 2, "exp": "'Salz' is neuter (das Salz), and in Accusative it stays 'das'."}, {"id": 14, "level": "A2", "q": "Mein Bruder ist zwei Jahre ___ als ich.", "en": "Choose the correct comparative form of 'alt'.", "svg": "none", "opts": ["alter", "älter", "am ältesten", "mehr alt"], "ans": 1, "exp": "The comparative of 'alt' adds an umlaut: 'älter'."}, {"id": 15, "level": "A2", "q": "Wir treffen uns ___ Montag um 10 Uhr.", "en": "Which preposition is used with days of the week?", "svg": "none", "opts": ["im", "in", "am", "um"], "ans": 2, "exp": "Days of the week always use 'am' (an + dem)."}, {"id": 16, "level": "A2", "q": "Ich freue mich sehr ___ deinen Besuch!", "en": "Choose the right preposition for looking forward to something.", "svg": "none", "opts": ["über", "auf", "für", "mit"], "ans": 1, "exp": "'Sich freuen auf + Akkusativ' means to look forward to a future event."}, {"id": 17, "level": "A2", "q": "Was ist das?", "en": "Identify this two-wheeled vehicle.", "svg": "bike", "opts": ["Das Motorrad", "Das Auto", "Das Fahrrad", "Der Roller"], "ans": 2, "exp": "Das Fahrrad means 'the bicycle' (neuter noun)."}, {"id": 18, "level": "B1", "q": "Ich bleibe heute zu Hause, ___ ich starkes Fieber habe.", "en": "Select the causal conjunction that sends the verb to the end.", "svg": "none", "opts": ["denn", "weil", "deshalb", "aber"], "ans": 1, "exp": "'Weil' introduces a subordinate clause, pushing 'habe' to the very end."}, {"id": 19, "level": "B1", "q": "Obwohl es stark regnet, ___ wir spazieren.", "en": "Maintain the correct word order after a subordinate clause.", "svg": "none", "opts": ["wir gehen", "gehen wir", "gegangen wir", "wir sind gehen"], "ans": 1, "exp": "When a sentence starts with a subordinate clause, the main clause starts immediately with the conjugated verb ('gehen wir')."}, {"id": 20, "level": "B2", "q": "___ des schlechten Wetters fand das Konzert draußen statt.", "en": "[B2 Challenge] Choose the genitive preposition meaning 'despite'.", "svg": "none", "opts": ["Wegen", "Trotz", "Während", "Aufgrund"], "ans": 1, "exp": "'Trotz + Genitiv' means 'despite' ('Trotz des schlechten Wetters')."}, {"id": 21, "level": "B1", "q": "Das ist der Mann, ___ ich gestern im Café geholfen habe.", "en": "Choose the correct relative pronoun (Dative masculine).", "svg": "none", "opts": ["der", "den", "dem", "dessen"], "ans": 2, "exp": "'Helfen' requires the Dative case; masculine Dative relative pronoun is 'dem'."}, {"id": 22, "level": "B1", "q": "Wenn ich mehr Zeit ___, würde ich eine Weltreise machen.", "en": "Complete the Konjunktiv II conditional sentence.", "svg": "none", "opts": ["habe", "hatte", "hätte", "haben werde"], "ans": 2, "exp": "Konjunktiv II of 'haben' for 'ich' is 'hätte'."}, {"id": 23, "level": "B1", "q": "Er interessiert sich sehr ___ deutsche Geschichte.", "en": "Select the correct fixed preposition for 'sich interessieren'.", "svg": "none", "opts": ["an", "über", "für", "auf"], "ans": 2, "exp": "'Sich interessieren für + Akkusativ' is a fixed verb-preposition pair."}, {"id": 24, "level": "B2", "q": "Je mehr man übt, ___ besser spricht man Deutsch.", "en": "[B2 Challenge] Complete the two-part comparative structure.", "svg": "none", "opts": ["umso", "als", "wie", "so"], "ans": 0, "exp": "'Je + comparative ..., desto/umso + comparative ...' expresses 'The more ..., the better ...'."}, {"id": 25, "level": "B1", "q": "Nachdem er seine Hausaufgaben ___, ging er Fußball spielen.", "en": "Choose the Plusquamperfekt form required after 'nachdem'.", "svg": "none", "opts": ["gemacht hat", "gemacht hatte", "machte", "machen wird"], "ans": 1, "exp": "When the main clause is in Präteritum ('ging'), 'nachdem' requires Plusquamperfekt ('gemacht hatte')."}, {"id": 26, "level": "B1", "q": "Die E-Mail ___ gestern Abend noch abgeschickt.", "en": "Choose the correct Präteritum Passive form.", "svg": "none", "opts": ["wird", "wurde", "worden", "hat"], "ans": 1, "exp": "Simple past passive (Vorgangspassiv Präteritum) uses 'wurde + Partizip II'."}, {"id": 27, "level": "B1", "q": "Ich weiß nicht, ___ der Zug pünktlich ankommt.", "en": "Select the indirect question word for yes/no questions.", "svg": "none", "opts": ["dass", "wenn", "ob", "als"], "ans": 2, "exp": "'Ob' means 'whether / if' in indirect yes/no questions."}, {"id": 28, "level": "B2", "q": "Er tut so, als ___ er von nichts gewusst.", "en": "[B2 Challenge] Complete the unreal comparison ('as if').", "svg": "none", "opts": ["hat", "hätte", "habe", "hatte"], "ans": 1, "exp": "'Als ob / als + Konjunktiv II' expresses an unreal comparison ('als hätte er gewusst')."}, {"id": 29, "level": "B1", "q": "Statt fernzusehen, ___ er lieber ein spannendes Buch.", "en": "Select the correct verb form.", "svg": "none", "opts": ["liest", "lest", "lesen", "lasst"], "ans": 0, "exp": "3rd person singular present of 'lesen' undergoes a vowel change: 'er liest'."}, {"id": 30, "level": "B1", "q": "Wir fahren nach Berlin, ___ unsere Freunde zu besuchen.", "en": "Choose the infinitive construction expressing purpose ('in order to').", "svg": "none", "opts": ["für", "damit", "um", "ohne"], "ans": 2, "exp": "'Um ... zu + Infinitiv' expresses purpose when both clauses share the same subject."}, {"id": 31, "level": "B1", "q": "___ ich ein Kind war, wohnten wir auf dem Land.", "en": "Select the temporal conjunction for a single past period.", "svg": "none", "opts": ["Wenn", "Als", "Wann", "Seit"], "ans": 1, "exp": "'Als' is used for single events or periods in the past."}, {"id": 32, "level": "B2", "q": "Die Firma musste aufgrund ___ sinkenden Nachfrage schließen.", "en": "[B2 Challenge] Choose the feminine Genitive article.", "svg": "none", "opts": ["die", "den", "der", "dem"], "ans": 2, "exp": "Feminine nouns take 'der' in the Genitive case ('aufgrund der sinkenden Nachfrage')."}, {"id": 33, "level": "B1", "q": "Kannst du mir sagen, ___ dieser Mantel gehört?", "en": "Select the interrogative pronoun in the Dative case.", "svg": "none", "opts": ["wer", "wen", "wem", "wessen"], "ans": 2, "exp": "'Gehören' takes the Dative case; 'to whom' in Dative is 'wem'."}, {"id": 34, "level": "B1", "q": "Die Kinder haben sich über die Geschenke sehr ___.", "en": "Choose the correct Partizip II of 'sich freuen'.", "svg": "none", "opts": ["gefreut", "gefreuen", "freute", "gefreutet"], "ans": 0, "exp": "'Freuen' is a regular verb, so its Partizip II is 'gefreut'."}, {"id": 35, "level": "B2", "q": "___ es sich um ein Missverständnis handelt, sollten wir sofort sprechen.", "en": "Choose the formal causal conjunction meaning 'since / given that'.", "svg": "none", "opts": ["Da", "Denn", "Trotzdem", "Sondern"], "ans": 0, "exp": "'Da' introduces a known reason, often placed at the beginning of the sentence."}, {"id": 36, "level": "B2", "q": "Das Problem lässt sich leider nicht so leicht ___.", "en": "Complete the passive alternative structure ('sich lassen + Infinitiv').", "svg": "none", "opts": ["gelöst", "lösen", "zu lösen", "löst"], "ans": 1, "exp": "'Sich lassen + Infinitiv' replaces 'können + Passiv' ('kann nicht gelöst werden')."}, {"id": 37, "level": "B2", "q": "Er hat die Prüfung bestanden, ___ er kaum gelernt hat.", "en": "Select the concessive conjunction meaning 'although'.", "svg": "none", "opts": ["obwohl", "sodass", "indem", "falls"], "ans": 0, "exp": "'Obwohl' expresses a concession ('although')."}, {"id": 38, "level": "B2", "q": "Man kann viel Energie sparen, ___ man das Licht beim Verlassen ausschaltet.", "en": "Choose the instrumental conjunction meaning 'by doing something'.", "svg": "none", "opts": ["indem", "damit", "während", "seitdem"], "ans": 0, "exp": "'Indem' explains the method or means by which an action is achieved."}, {"id": 39, "level": "B2", "q": "Der Vertrag muss bis spätestens Freitag ___ werden.", "en": "Select the past participle of the inseparable verb 'unterschreiben'.", "svg": "none", "opts": ["geunterschrieben", "unterschrieben", "unterschreibt", "untergeschrieben"], "ans": 1, "exp": "Verbs with inseparable prefixes like 'unter-' do not take 'ge-' in Partizip II."}, {"id": 40, "level": "B2", "q": "Ich lege großen Wert ___ Pünktlichkeit und Zuverlässigkeit.", "en": "Complete the Nomen-Verb-Verbindung ('Wert legen ...').", "svg": "none", "opts": ["an", "in", "auf", "für"], "ans": 2, "exp": "'Wert legen auf + Akkusativ' means 'to attach great importance to'."}, {"id": 41, "level": "B2", "q": "Die Teilnehmerzahl ist im Vergleich zum Vorjahr deutlich ___.", "en": "Choose the correct Partizip II of 'steigen' (to rise).", "svg": "none", "opts": ["gesteigt", "gestiegen", "steigend", "gestiegt"], "ans": 1, "exp": "'Steigen' is an irregular verb with the Partizip II 'gestiegen'."}, {"id": 42, "level": "B2", "q": "___ meiner Meinung nach ist dieser Vorschlag nicht umsetzbar.", "en": "Select the correct phrasing (watch out for redundancy!).", "svg": "none", "opts": ["Nach", "Meiner Meinung nach", "Laut", "Gemäß"], "ans": 1, "exp": "Wait—look closely at the sentence: '___ meiner Meinung nach' already has 'nach' at the end! Only 'Meiner Meinung nach' works without a preposition before it."}, {"id": 43, "level": "B2", "q": "Er hat eine Entscheidung ___, die alles verändert hat.", "en": "Complete the Nomen-Verb-Verbindung ('eine Entscheidung ...').", "svg": "none", "opts": ["gemacht", "getroffen", "gestellt", "genommen"], "ans": 1, "exp": "In formal German, you 'make a decision' with 'eine Entscheidung treffen'."}, {"id": 44, "level": "B2", "q": "Die neue Regelung tritt ab dem ersten Januar in ___.", "en": "Complete the idiom ('to come into effect').", "svg": "none", "opts": ["Macht", "Kraft", "Wirkung", "Geltung"], "ans": 1, "exp": "'In Kraft treten' is the standard legal/formal expression for 'to take effect'."}, {"id": 45, "level": "B2", "q": "Weder der Chef ___ die Mitarbeiter wussten von der Änderung.", "en": "Complete the two-part negative conjunction ('neither ... nor').", "svg": "none", "opts": ["oder", "noch", "und", "sondern"], "ans": 1, "exp": "'Weder ... noch' means 'neither ... nor'."}, {"id": 46, "level": "B2", "q": "Die Aufgabe ist bis morgen von allen Schülern ___.", "en": "Choose the 'sein + zu + Infinitiv' modal passive form.", "svg": "none", "opts": ["zu erledigen", "erledigt", "erledigen", "geerledigt"], "ans": 0, "exp": "'Sein + zu + Infinitiv' expresses necessity/obligation ('must be completed')."}, {"id": 47, "level": "B2", "q": "Er hat mich darum gebeten, ihm bei dem Umzug ___.", "en": "Complete the infinitive clause with a separable verb ('helfen' -> 'mithelfen').", "svg": "none", "opts": ["zu mithelfen", "mitzuhelfen", "mitgeholfen", "helfen zu"], "ans": 1, "exp": "For separable verbs like 'mithelfen', 'zu' goes between the prefix and the stem: 'mitzuhelfen'."}, {"id": 48, "level": "B2", "q": "___ seines hohen Alters läuft er noch jeden Tag fünf Kilometer.", "en": "Select the Genitive preposition meaning 'in spite of'.", "svg": "none", "opts": ["Ungeachtet", "Infolge", "Mittels", "Zwecks"], "ans": 0, "exp": "'Ungeachtet + Genitiv' is a formal B2/C1 preposition meaning 'regardless of / in spite of'."}, {"id": 49, "level": "B2", "q": "Das Buch war so spannend, ___ ich es in einer Nacht durchgelesen habe.", "en": "Choose the consecutive conjunction meaning 'so that'.", "svg": "none", "opts": ["damit", "sodass", "obgleich", "indem"], "ans": 1, "exp": "'So + adjective, dass / sodass' expresses a result or consequence."}, {"id": 50, "level": "B2", "q": "Wir müssen eine Lösung finden, die für alle Beteiligten ___ ist.", "en": "Select the adjective meaning 'acceptable / reasonable'.", "svg": "none", "opts": ["akzeptabel", "akzeptiert", "akzeptierend", "akzeptieren"], "ans": 0, "exp": "'Akzeptabel' is the predicative adjective meaning 'acceptable'."}];
+
+const appreciations = [
+  "Ausgezeichnet! (Excellent!) You nailed it!",
+  "Wunderbar! (Wonderful!) Spot-on German skills!",
+  "Perfekt! (Perfect!) Keep up that great momentum!",
+  "Sehr gut! (Very good!) That is completely right!",
+  "Klasse! (Great job!) Your German is getting stronger!"
+];
+
+let currentPage = 1;
+const totalPages = 20;
+const userAnswers = {};
+
+function getIllustrationSVG(type) {
+  const svgs = {
+    bread: `<svg width="72" height="72" viewBox="0 0 64 64"><ellipse cx="32" cy="36" rx="24" ry="15" fill="#D4A373" stroke="#7A1C24" stroke-width="2.5"/><path d="M18 32 Q24 26 28 32 M30 31 Q36 25 40 31 M42 32 Q46 27 50 32" stroke="#7A1C24" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>`,
+    umbrella: `<svg width="72" height="72" viewBox="0 0 64 64"><path d="M10 32 C10 16, 54 16, 54 32 Z" fill="#7A1C24" stroke="#1B4332" stroke-width="2.5"/><path d="M32 32 L32 50 C32 55, 25 55, 25 50" stroke="#1B4332" stroke-width="3" fill="none" stroke-linecap="round"/></svg>`,
+    key: `<svg width="72" height="72" viewBox="0 0 64 64"><circle cx="20" cy="32" r="10" fill="none" stroke="#B07D2B" stroke-width="4"/><line x1="30" y1="32" x2="54" y2="32" stroke="#B07D2B" stroke-width="4" stroke-linecap="round"/><line x1="45" y1="32" x2="45" y2="41" stroke="#B07D2B" stroke-width="4"/><line x1="52" y1="32" x2="52" y2="39" stroke="#B07D2B" stroke-width="4"/></svg>`,
+    train: `<svg width="72" height="72" viewBox="0 0 64 64"><rect x="14" y="14" width="36" height="34" rx="6" fill="#1B4332"/><rect x="19" y="19" width="26" height="13" rx="2" fill="#FBF7EE"/><circle cx="22" cy="41" r="3" fill="#FFCE00"/><circle cx="42" cy="41" r="3" fill="#FFCE00"/><line x1="16" y1="52" x2="48" y2="52" stroke="#7A1C24" stroke-width="3"/></svg>`,
+    cup: `<svg width="72" height="72" viewBox="0 0 64 64"><path d="M16 22 H44 V38 C44 46, 16 46, 16 38 Z" fill="#FFFFFF" stroke="#1B4332" stroke-width="2.8"/><path d="M44 26 H50 C54 26, 54 36, 50 36 H44" fill="none" stroke="#1B4332" stroke-width="2.8"/><line x1="12" y1="48" x2="48" y2="48" stroke="#7A1C24" stroke-width="3" stroke-linecap="round"/></svg>`,
+    chair: `<svg width="72" height="72" viewBox="0 0 64 64"><path d="M20 14 V36 H44" fill="none" stroke="#7A1C24" stroke-width="4" stroke-linecap="round"/><line x1="20" y1="36" x2="20" y2="52" stroke="#7A1C24" stroke-width="4" stroke-linecap="round"/><line x1="44" y1="36" x2="44" y2="52" stroke="#7A1C24" stroke-width="4" stroke-linecap="round"/><line x1="20" y1="24" x2="40" y2="24" stroke="#7A1C24" stroke-width="3"/></svg>`,
+    apple: `<svg width="72" height="72" viewBox="0 0 64 64"><path d="M32 20 C22 14, 12 24, 16 38 C19 48, 28 52, 32 49 C36 52, 45 48, 48 38 C52 24, 42 14, 32 20 Z" fill="#9B2226"/><path d="M32 19 Q34 11 40 12" stroke="#1B4332" stroke-width="3" fill="none"/></svg>`,
+    clock: `<svg width="72" height="72" viewBox="0 0 64 64"><circle cx="32" cy="32" r="21" fill="#FFFDF8" stroke="#1B4332" stroke-width="3.5"/><line x1="32" y1="32" x2="32" y2="19" stroke="#7A1C24" stroke-width="3" stroke-linecap="round"/><line x1="32" y1="32" x2="42" y2="32" stroke="#1B4332" stroke-width="3" stroke-linecap="round"/></svg>`,
+    house: `<svg width="72" height="72" viewBox="0 0 64 64"><polygon points="32,12 10,30 54,30" fill="#7A1C24"/><rect x="16" y="30" width="32" height="22" fill="#FFFDF8" stroke="#1B4332" stroke-width="2.5"/><rect x="28" y="38" width="8" height="14" fill="#D4A373"/></svg>`,
+    book: `<svg width="72" height="72" viewBox="0 0 64 64"><rect x="15" y="14" width="34" height="38" rx="3" fill="#1B4332"/><rect x="20" y="14" width="29" height="38" rx="2" fill="#2D6A4F"/><line x1="25" y1="24" x2="43" y2="24" stroke="#FBF7EE" stroke-width="2.5"/><line x1="25" y1="31" x2="40" y2="31" stroke="#FBF7EE" stroke-width="2.5"/></svg>`,
+    bike: `<svg width="72" height="72" viewBox="0 0 64 64"><circle cx="18" cy="42" r="10" fill="none" stroke="#1B4332" stroke-width="3"/><circle cx="46" cy="42" r="10" fill="none" stroke="#1B4332" stroke-width="3"/><polyline points="18,42 30,26 46,42 32,42 25,26" fill="none" stroke="#7A1C24" stroke-width="3"/></svg>`
+  };
+  return svgs[type] || "";
+}
+
+function populateJumpMenu() {
+  const sel = document.getElementById("pageJump");
+  sel.innerHTML = "";
+  for (let p = 1; p <= totalPages; p++) {
+    const opt = document.createElement("option");
+    opt.value = p;
+    if (p === 1) opt.textContent = "Page 1: Cover (English)";
+    else if (p === 20) opt.textContent = "Page 20: Final Scorecard";
+    else {
+      const startQ = (p - 2) * 3 + 1;
+      const endQ = Math.min(startQ + 2, 50);
+      opt.textContent = `Page ${p}: Quiz ${startQ}–${endQ}`;
+    }
+    sel.appendChild(opt);
+  }
+}
+
+function updateScoreboard() {
+  let correct = 0;
+  let wrong = 0;
+  Object.values(userAnswers).forEach(entry => {
+    if (entry.isCorrect) correct++;
+    else wrong++;
+  });
+  document.getElementById("correctCount").textContent = correct;
+  document.getElementById("wrongCount").textContent = wrong;
+  document.getElementById("answeredCount").textContent = correct + wrong;
+}
+
+function selectOption(qId, chosenIdx) {
+  if (userAnswers[qId]) return;
+  const quiz = quizzes.find(item => item.id === qId);
+  const isCorrect = chosenIdx === quiz.ans;
+  const praise = appreciations[qId % appreciations.length];
+
+  userAnswers[qId] = {
+    chosen: chosenIdx,
+    isCorrect: isCorrect,
+    praise: praise
+  };
+
+  updateScoreboard();
+  renderPage();
+}
+
+function resetAll() {
+  for (const key in userAnswers) delete userAnswers[key];
+  updateScoreboard();
+  currentPage = 1;
+  renderPage();
+}
+
+function renderPage() {
+  const container = document.getElementById("pageContent");
+  const indicator = document.getElementById("pageIndicator");
+  document.getElementById("pageJump").value = currentPage;
+  document.getElementById("prevBtn").disabled = currentPage === 1;
+  document.getElementById("nextBtn").disabled = currentPage === totalPages;
+
+  if (currentPage === 1) {
+    indicator.textContent = "Page 1 of 20 — Cover";
+    container.innerHTML = `
+      <div class="cover-content">
+        <div class="flag-icon" style="width:48px;height:30px;margin-bottom:14px;"><span></span><span></span><span></span></div>
+        <div class="cover-badge">Interactive Edition • 50 Quizzes</div>
+        <h1 class="cover-title">Learning German Daily with SA</h1>
+        <div class="cover-subtitle">Structured German Quiz Book: A2, B1 & Mixed B2</div>
+        <p class="cover-desc">
+          Welcome to your interactive German practice book. Test your vocabulary, visual word recognition (<em>"Was ist das?"</em>), and grammar across progressive CEFR levels with instant feedback and clear explanations.
+        </p>
+        <div class="level-grid">
+          <div class="level-card">
+            <strong>Level A2 (Q1–17)</strong>
+            <span>Visual "Was ist das?" & daily essentials</span>
+          </div>
+          <div class="level-card">
+            <strong>Level B1 + B2 Mix (Q18–34)</strong>
+            <span>Clauses, cases & mixed B2 challenges</span>
+          </div>
+          <div class="level-card">
+            <strong>Level B2 (Q35–50)</strong>
+            <span>Advanced connectors, idioms & structures</span>
+          </div>
+        </div>
+        <button class="start-btn" onclick="jumpToPage(2)">Start Quiz (Page 2) →</button>
+      </div>
+    `;
+    return;
+  }
+
+  if (currentPage === 20) {
+    indicator.textContent = "Page 20 of 20 — Final Results";
+    let correct = 0;
+    let wrong = 0;
+    Object.values(userAnswers).forEach(e => e.isCorrect ? correct++ : wrong++);
+    const answered = correct + wrong;
+    const pct = answered > 0 ? Math.round((correct / 50) * 100) : 0;
+
+    let remark = "Complete the quizzes across pages 2–19 to see your full evaluation!";
+    if (answered === 50 && correct >= 42) remark = "Hervorragend! You have mastered A2–B2 German structures!";
+    else if (answered === 50 && correct >= 30) remark = "Sehr gut! Strong command of German—review the missed explanations to reach B2 mastery.";
+    else if (answered > 0) remark = `You have answered ${answered} of 50 questions so far. Keep going!`;
+
+    container.innerHTML = `
+      <div class="summary-box">
+        <div class="cover-badge">Final Evaluation</div>
+        <h2 class="cover-title" style="font-size:1.9rem;">Your Quiz Book Scorecard</h2>
+        <div class="summary-score">${correct} / 50 (${pct}%)</div>
+        <p class="cover-desc" style="margin: 0 auto 22px;">
+          ✅ <strong>Correct:</strong> ${correct} &nbsp;|&nbsp; ❌ <strong>Wrong:</strong> ${wrong} &nbsp;|&nbsp; ⏳ <strong>Remaining:</strong> ${50 - answered}<br><br>
+          ${remark}
+        </p>
+        <button class="start-btn" onclick="resetAll()">Restart All 50 Quizzes</button>
+      </div>
+    `;
+    return;
+  }
+
+  // Pages 2 to 19 hold 3 questions per page (up to Q50 on page 18, plus bonus review on page 19)
+  const startIdx = (currentPage - 2) * 3;
+  const pageQuizzes = quizzes.slice(startIdx, startIdx + 3);
+
+  if (pageQuizzes.length === 0) {
+    indicator.textContent = `Page ${currentPage} of 20 — Quick Review`;
+    container.innerHTML = `
+      <div class="summary-box">
+        <div class="cover-badge">Milestone Reached</div>
+        <h2 class="cover-title" style="font-size:1.8rem;">All 50 Quizzes Completed!</h2>
+        <p class="cover-desc" style="margin: 14px auto 24px;">
+          You have reached the end of the 50 German A2–B2 quizzes. Click below to view your final scorecard on Page 20.
+        </p>
+        <button class="start-btn" onclick="jumpToPage(20)">View Final Scorecard →</button>
+      </div>
+    `;
+    return;
+  }
+
+  const firstQ = pageQuizzes[0].id;
+  const lastQ = pageQuizzes[pageQuizzes.length - 1].id;
+  indicator.textContent = `Page ${currentPage} of 20 — Quiz ${firstQ}–${lastQ}`;
+
+  const letters = ["A", "B", "C", "D"];
+  let html = `<div class="quiz-list">`;
+
+  pageQuizzes.forEach(item => {
+    const state = userAnswers[item.id];
+    const hasImg = item.svg && item.svg !== "none";
+
+    let optionsHtml = `<div class="options-grid">`;
+    item.opts.forEach((optText, idx) => {
+      let cls = "option-pill";
+      if (state) {
+        if (idx === item.ans) cls += " correct";
+        else if (idx === state.chosen && !state.isCorrect) cls += " wrong";
+      }
+      const disabledAttr = state ? "disabled" : "";
+      optionsHtml += `
+        <button class="${cls}" ${disabledAttr} onclick="selectOption(${item.id}, ${idx})">
+          <span class="option-letter">${letters[idx]}</span>
+          <span>${optText}</span>
+        </button>
+      `;
+    });
+    optionsHtml += `</div>`;
+
+    let feedbackHtml = "";
+    if (state) {
+      if (state.isCorrect) {
+        feedbackHtml = `
+          <div class="feedback-banner show success">
+            <strong>🎉 ${state.praise}</strong><br>
+            ${item.exp}
+          </div>
+        `;
+      } else {
+        feedbackHtml = `
+          <div class="feedback-banner show error">
+            <strong>❌ Wrong choice!</strong> The right answer is <strong>${item.opts[item.ans]}</strong>.<br>
+            <em>Explanation:</em> ${item.exp}
+          </div>
+        `;
+      }
+    }
+
+    html += `
+      <div class="quiz-card">
+        <div class="quiz-meta">
+          <span class="q-number">QUIZ #${item.id}</span>
+          <span class="level-badge level-${item.level}">Level ${item.level}</span>
+        </div>
+        <div class="quiz-body">
+          ${hasImg ? `<div class="illustration-box">${getIllustrationSVG(item.svg)}</div>` : ""}
+          <div class="question-text-wrap">
+            <div class="german-prompt">${item.q}</div>
+            <div class="english-cue">${item.en}</div>
+          </div>
+        </div>
+        ${optionsHtml}
+        ${feedbackHtml}
+      </div>
+    `;
+  });
+
+  html += `</div>`;
+  container.innerHTML = html;
+}
+
+function changePage(delta) {
+  const next = currentPage + delta;
+  if (next >= 1 && next <= totalPages) {
+    currentPage = next;
+    renderPage();
+  }
+}
+
+function jumpToPage(val) {
+  currentPage = parseInt(val, 10);
+  renderPage();
+}
+
+populateJumpMenu();
+renderPage();
+</script>
+</body>
+</html>
