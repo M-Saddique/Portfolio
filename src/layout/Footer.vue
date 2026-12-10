@@ -10,12 +10,6 @@
       >
         <i class="fa-brands fa-linkedin icons"></i
       ></a>
-      <i @click="sendEmail" class="fa fa-envelope icons"></i>
-            <a
-        href="/src/assets/ebook.html"
-        target="_blank"
-      >
-        <i class="fa-brands fa-linkedin icons"></i>
       <!-- <i class="fa-brands fa-facebook icons"></i> -->
       <!-- <ul class="d-flex nav-list justify-content-between pt-1">
             <li class="listItem"><a class="listItem" href="#home">Home</a></li>
